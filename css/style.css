@@ -225,7 +225,7 @@ main, .footer {
   max-height: 80vh;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 100%;
   border-radius: 58% 42% 45% 55% / 45% 52% 48% 55%;
   box-shadow: 0 30px 60px rgba(91, 110, 154, 0.25);
   animation: morph 12s ease-in-out infinite alternate;
