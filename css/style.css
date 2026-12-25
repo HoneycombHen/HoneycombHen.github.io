@@ -1,0 +1,370 @@
+/* =================================================================
+   style.css — controls how EVERY page looks.
+   All four pages link to this one file, so a change here updates
+   the whole site at once.
+
+   How CSS works, in one line:
+     selector { property: value; }
+   e.g.  h1 { color: blue; }  = "make every h1 heading blue".
+     .name  selects elements with class="name"
+     #name  selects the element with id="name"
+   ================================================================= */
+
+
+/* -----------------------------------------------------------------
+   1. DESIGN TOKENS (CSS variables)
+   We define colours, fonts and sizes ONCE here, then reuse them
+   everywhere as var(--name). Want a different accent colour later?
+   Change one line here and the whole site updates.
+   Colours are from the Blue Nova palette you picked.
+   ----------------------------------------------------------------- */
+:root {
+  --blue-nova:   #5B6E9A;  /* main accent: buttons, highlights      */
+  --deep-teal:   #1E6F70;  /* secondary accent: links, hover states */
+  --ink:         #3A3B52;  /* dark indigo-grey: main text           */
+  --slate:       #66788A;  /* muted text, labels                    */
+  --mist:        #7C9BA6;  /* soft blue-grey: decorative details    */
+  --line:        #DCDDE3;  /* light grey: borders                   */
+  --bg:          #FFFFFF;  /* page background                       */
+  --bg-soft:     #F5F6F9;  /* off-white: cards, sidebar             */
+
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+
+  --sidebar-width: 260px;
+  --radius: 14px;          /* how rounded the corners of cards are */
+  --shadow: 0 10px 30px rgba(58, 59, 82, 0.08);
+}
+
+
+/* -----------------------------------------------------------------
+   2. BASE STYLES — sensible defaults for the whole page
+   ----------------------------------------------------------------- */
+
+/* box-sizing: border-box makes widths include padding and borders,
+   which makes layouts far easier to reason about. Almost every
+   website sets this. */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.05rem;   /* rem = relative to the browser's base size (usually 16px) */
+  line-height: 1.7;     /* space between lines: easier to read */
+  color: var(--ink);
+  background: var(--bg);
+}
+
+/* Images never overflow their container — this alone fixes the
+   "huge photos" you saw in the plain version */
+img { max-width: 100%; display: block; }
+
+a { color: var(--deep-teal); }
+a:hover { color: var(--blue-nova); }
+
+h1, h2, h3 { line-height: 1.15; margin: 0 0 0.5em; color: var(--ink); }
+h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 800; letter-spacing: -0.03em; }
+h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; }
+/* clamp(min, preferred, max): text grows with the screen width (vw)
+   but never below the min or above the max. Responsive text in one line. */
+
+.mono   { font-family: var(--font-mono); }
+.accent { color: var(--blue-nova); }
+.small  { font-size: 0.85rem; color: var(--slate); }
+
+/* The small "// about" style labels above headings */
+.eyebrow {
+  font-size: 0.85rem;
+  color: var(--deep-teal);
+  letter-spacing: 0.04em;
+  margin: 0 0 0.6rem;
+}
+
+/* Visible outline when moving around with the Tab key (accessibility) */
+:focus-visible {
+  outline: 3px solid var(--blue-nova);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Skip link: hidden off-screen until it receives keyboard focus */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0.5rem;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  z-index: 100;
+}
+.skip-link:focus { left: 0.5rem; }
+
+
+/* -----------------------------------------------------------------
+   3. BUTTONS
+   ----------------------------------------------------------------- */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;          /* very large radius = pill shape */
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s, background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }   /* lifts slightly on hover */
+
+.btn-primary { background: var(--blue-nova); color: #fff; box-shadow: var(--shadow); }
+.btn-primary:hover { background: var(--deep-teal); color: #fff; }
+
+.btn-outline { border: 2px solid var(--line); color: var(--ink); }
+.btn-outline:hover { border-color: var(--blue-nova); color: var(--blue-nova); }
+
+
+/* -----------------------------------------------------------------
+   4. SIDEBAR (desktop: fixed on the left)
+   ----------------------------------------------------------------- */
+.sidebar {
+  position: fixed;                 /* stays put while the page scrolls */
+  top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-width);
+  padding: 2.5rem 1.5rem;
+  background: var(--bg-soft);
+  border-right: 1px solid var(--line);
+  display: flex;                   /* flexbox: lines children up...      */
+  flex-direction: column;          /* ...in a vertical column            */
+  gap: 2rem;
+  z-index: 10;
+}
+
+.sidebar-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  text-decoration: none;
+}
+
+.avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;              /* 50% radius turns a square into a circle */
+  object-fit: cover;               /* crops the photo instead of squashing it */
+  object-position: center 25%;     /* keeps the face in frame */
+  border: 4px solid #fff;
+  box-shadow: var(--shadow);
+}
+
+.sidebar-name { font-weight: 700; font-size: 1.2rem; color: var(--ink); }
+
+.site-nav ul { list-style: none; margin: 0; padding: 0; }
+
+.site-nav a {
+  display: flex;
+  gap: 0.8rem;
+  align-items: baseline;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  color: var(--slate);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+.site-nav a .mono { font-size: 0.75rem; color: var(--mist); }
+.site-nav a:hover,
+.site-nav a.active { background: #fff; color: var(--blue-nova); }
+.site-nav a.active .mono { color: var(--blue-nova); }
+
+.sidebar-cta { margin-top: auto; text-align: center; }   /* margin-top:auto pushes it to the bottom */
+
+/* The menu button is hidden on desktop; shown on phones (section 9) */
+.menu-toggle { display: none; }
+
+
+/* -----------------------------------------------------------------
+   5. MAIN AREA — sits to the right of the sidebar
+   ----------------------------------------------------------------- */
+main, .footer {
+  margin-left: var(--sidebar-width);
+  padding: 0 clamp(1.5rem, 6vw, 6rem);
+}
+
+.section { padding: 5rem 0; border-top: 1px solid var(--line); }
+
+
+/* -----------------------------------------------------------------
+   6. HERO — headline on the left, blob photo on the right
+   ----------------------------------------------------------------- */
+.hero {
+  min-height: 100vh;               /* vh = viewport height: fills the screen */
+  display: grid;                   /* CSS grid: lays things out in columns   */
+  grid-template-columns: 1.2fr 1fr;/* text column a bit wider than photo     */
+  align-items: center;
+  gap: 3rem;
+  padding: 4rem 0;
+}
+
+.typing {
+  font-size: 1rem;
+  color: var(--slate);
+  min-height: 1.7em;               /* stops the page jumping while text is typed */
+}
+.cursor {
+  color: var(--blue-nova);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }   /* invisible halfway through each second */
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+
+/* The blob: an uneven border-radius gives each corner a different curve.
+   The animation slowly morphs between two blob shapes. */
+.hero-photo img {
+  width: 100%;
+  max-height: 80vh;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 58% 42% 45% 55% / 45% 52% 48% 55%;
+  box-shadow: 0 30px 60px rgba(91, 110, 154, 0.25);
+  animation: morph 12s ease-in-out infinite alternate;
+}
+@keyframes morph {
+  to { border-radius: 42% 58% 55% 45% / 55% 45% 55% 45%; }
+}
+
+
+/* -----------------------------------------------------------------
+   7. ABOUT
+   ----------------------------------------------------------------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+.about-text p { margin: 0 0 1.2rem; max-width: 62ch; }  /* ch = character width; ~62 letters per line reads best */
+
+.about-photos { display: grid; gap: 1rem; }
+.about-photos img {
+  border-radius: var(--radius);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  box-shadow: var(--shadow);
+}
+
+
+/* -----------------------------------------------------------------
+   8. SKILLS — cards containing "chips"
+   ----------------------------------------------------------------- */
+.skills-grid {
+  display: grid;
+  /* auto-fit + minmax = "fit as many 240px+ columns as the screen
+     allows". Responsive without writing any media queries. */
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+.skill-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.skill-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.skill-card h3 { font-size: 0.9rem; font-weight: 500; color: var(--deep-teal); }
+
+.chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chips li {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+
+/* -----------------------------------------------------------------
+   9. FOOTER
+   ----------------------------------------------------------------- */
+.footer {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.footer p { margin: 0.3rem 0; }
+.footer .mono { color: var(--deep-teal); font-size: 0.85rem; }
+.footer a { font-weight: 600; }
+
+
+/* -----------------------------------------------------------------
+   10. SCROLL REVEAL
+   Sections start slightly lowered and transparent, then JavaScript
+   adds the class "visible" when you scroll to them.
+   We only hide them if JavaScript is running (main.js adds the
+   class "js" to <html>), so the page still works without it.
+   ----------------------------------------------------------------- */
+.js .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
+.js .reveal.visible { opacity: 1; transform: none; }
+
+
+/* -----------------------------------------------------------------
+   11. RESPONSIVE — a "media query" applies rules only when the
+   condition is true. Here: screens 900px wide or less (tablets, phones).
+   ----------------------------------------------------------------- */
+@media (max-width: 900px) {
+
+  /* Sidebar becomes a bar across the top */
+  .sidebar {
+    position: sticky;
+    bottom: auto;
+    width: 100%;
+    height: auto;
+    padding: 0.8rem 1.2rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .sidebar-profile { flex-direction: row; gap: 0.6rem; }
+  .avatar { width: 40px; height: 40px; border-width: 2px; }
+  .sidebar-name { font-size: 1rem; }
+  .sidebar-cta { display: none; }    /* LinkedIn stays reachable in the footer */
+
+  /* Show the menu button and hide the links until it's pressed */
+  .menu-toggle {
+    display: block;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0.4rem 0.8rem;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .site-nav { width: 100%; }
+  .js .site-nav { display: none; }
+  .js .site-nav.open { display: block; padding-top: 0.8rem; }
+
+  main, .footer { margin-left: 0; }
+
+  /* Stack the columns on top of each other */
+  .hero, .about-grid { grid-template-columns: 1fr; }
+  .hero { min-height: auto; padding-top: 3rem; }
+  .hero-photo { order: -1; max-width: 360px; }   /* photo above the text on phones */
+}
+
+
+/* -----------------------------------------------------------------
+   12. REDUCED MOTION — some people turn off animations in their
+   system settings (motion can cause dizziness). We respect that.
+   ----------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; }
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<!--
+  index.html — the HOME page of the site.
+  GitHub Pages automatically shows "index.html" when someone visits
+  https://honeycombhen.github.io, so this file name matters.
+
+  How an HTML file is organised:
+    <head>  = information ABOUT the page (title, fonts, CSS links). Not shown on screen.
+    <body>  = everything the visitor actually sees.
+-->
+<html lang="en">
+<head>
+  <!-- Character encoding: lets the browser show any text correctly -->
+  <meta charset="UTF-8">
+
+  <!-- Makes the page scale properly on phones instead of looking zoomed out -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Text shown in the browser tab and in Google search results -->
+  <title>Hendrick Lim | Full-Stack Software Engineer</title>
+  <meta name="description" content="Portfolio of Lim Jun Kai, Hendrick — Computer Science undergraduate at NUS and Full-Stack Software Engineer Intern.">
+
+  <!-- Fonts from Google Fonts:
+       Inter = clean font for normal text
+       JetBrains Mono = "code" font for labels, giving the programmer feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Our own stylesheet (we write this next). The path is relative:
+       "css/style.css" means "the style.css file inside the css folder" -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- "Skip link": hidden until you press Tab. Lets keyboard users jump
+       past the menu straight to the content. Good accessibility practice. -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ==========================================================
+       SIDEBAR NAVIGATION
+       This same block will be copied onto every page.
+       On phones, CSS turns it into a top bar with a menu button.
+       ========================================================== -->
+  <header class="sidebar">
+    <a href="index.html" class="sidebar-profile">
+      <img src="images/individual_photo.jpg" alt="Portrait of Hendrick Lim" class="avatar">
+      <span class="sidebar-name">Hendrick Lim</span>
+    </a>
+
+    <!-- Menu button: only visible on small screens (CSS controls this).
+         aria-expanded tells screen readers whether the menu is open;
+         our JavaScript flips it between "false" and "true". -->
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span class="mono">menu</span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <!-- class="active" + aria-current mark which page you're on -->
+        <li><a href="index.html" class="active" aria-current="page"><span class="mono">01</span> Home</a></li>
+        <li><a href="projects.html"><span class="mono">02</span> Projects</a></li>
+        <li><a href="experience.html"><span class="mono">03</span> Experience</a></li>
+        <li><a href="academics.html"><span class="mono">04</span> Academics</a></li>
+      </ul>
+    </nav>
+
+    <!-- LinkedIn is the only contact method.
+         target="_blank" opens a new tab; rel="noopener" is a safety
+         setting you should always add alongside target="_blank". -->
+    <a class="btn btn-primary sidebar-cta"
+       href="https://www.linkedin.com/in/hendrick-lim-440851132/"
+       target="_blank" rel="noopener">Connect on LinkedIn</a>
+  </header>
+
+  <!-- ==========================================================
+       MAIN CONTENT — id="main" is where the skip link jumps to
+       ========================================================== -->
+  <main id="main">
+
+    <!-- ---------- HERO: the first thing a recruiter sees ---------- -->
+    <section class="hero">
+      <div class="hero-text">
+        <!-- Small "code comment" label above the headline -->
+        <p class="eyebrow mono">// hello, world</p>
+
+        <h1>Hi, I'm Hendrick.<br>
+          <span class="accent">I build software end to end.</span>
+        </h1>
+
+        <!-- Typing effect: JavaScript types the roles listed in
+             data-roles into the span, one after another.
+             The text already inside is what shows if JavaScript is off. -->
+        <p class="typing mono">
+          &gt; <span class="typed"
+                     data-roles='["Full-Stack Software Engineer Intern @ Sleep Apnea Pte Ltd", "Computer Science @ NUS", "Java · Python · JavaScript"]'>Full-Stack Software Engineer Intern @ Sleep Apnea Pte Ltd</span><span class="cursor" aria-hidden="true">|</span>
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="projects.html">View my projects</a>
+          <a class="btn btn-outline" href="https://github.com/HoneycombHen" target="_blank" rel="noopener">See my code</a>
+        </div>
+      </div>
+
+      <!-- The blob-shaped photo. The blob shape itself is done in CSS. -->
+      <div class="hero-photo">
+        <img src="images/fullbody_individual_photo.jpg"
+             alt="Hendrick standing in a shopping mall, wearing a striped shirt and wide jeans">
+      </div>
+    </section>
+
+    <!-- ---------- ABOUT ---------- -->
+    <!-- class="reveal" = fades in when you scroll to it (done in JavaScript) -->
+    <section class="section reveal" aria-labelledby="about-heading">
+      <p class="eyebrow mono">// about</p>
+      <h2 id="about-heading">About me</h2>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm a Computer Science undergraduate at the National University of Singapore,
+            and from January 2027 a Full-Stack Software Engineer Intern at Sleep Apnea Pte Ltd,
+            working on the company's mobile application and company-side portal.
+          </p>
+          <p>
+            Before university I served as an Armour officer in the Singapore Armed Forces,
+            where I coordinated training for an overseas exercise and led soldiers on the ground.
+            That taught me to plan carefully, adapt fast and communicate clearly — habits I now
+            bring to software teams.
+          </p>
+          <p>
+            I want to work on impactful products, and I care about leadership,
+            teamwork and collaboration as much as the code itself.
+          </p>
+        </div>
+
+        <div class="about-photos">
+          <img src="images/friend_celebration.jpg"
+               alt="Hendrick taking a group selfie with friends holding plates of cake at a night celebration">
+          <img src="images/individual_photo.jpg"
+               alt="Hendrick leaning on a staircase railing in a marble hall">
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- SKILLS ---------- -->
+    <section class="section reveal" aria-labelledby="skills-heading">
+      <p class="eyebrow mono">// skills</p>
+      <h2 id="skills-heading">What I work with</h2>
+
+      <!-- Each <ul> is a list; CSS turns each <li> into a small "chip" -->
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3 class="mono">languages</h3>
+          <ul class="chips">
+            <li>Java</li>
+            <li>Python</li>
+            <li>JavaScript</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <h3 class="mono">frameworks &amp; tools</h3>
+          <ul class="chips">
+            <li>JavaFX</li>
+            <li>JUnit 5</li>
+            <li>Gradle</li>
+            <li>Git &amp; GitHub</li>
+            <li>Web scraping</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <h3 class="mono">spoken</h3>
+          <ul class="chips">
+            <li>English (fluent)</li>
+            <li>Chinese (fluent)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================
+       FOOTER — also repeated on every page
+       ========================================================== -->
+  <footer class="footer">
+    <p class="mono">// let's connect</p>
+    <a href="https://www.linkedin.com/in/hendrick-lim-440851132/" target="_blank" rel="noopener">LinkedIn</a>
+    <!-- &copy; is the © symbol. The year is filled in by JavaScript. -->
+    <p class="small">&copy; <span id="year">2026</span> Lim Jun Kai, Hendrick</p>
+  </footer>
+
+  <!-- JavaScript goes at the END of <body> so the page content loads first.
+       "defer" also tells the browser to run it after the HTML is ready. -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>
