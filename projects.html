@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<!--
+  projects.html — the PROJECTS page.
+  The <head>, sidebar and footer are the same as index.html.
+  Only two things change in them:
+    1. The <title>
+    2. Which menu link has class="active" (now "Projects")
+  Everything new is inside <main>.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Hendrick Lim</title>
+  <meta name="description" content="Software and non-coding projects by Hendrick Lim: Bob, LarperBoard, and NUS School of Computing RAG.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== SIDEBAR (same as every page) ===== -->
+  <header class="sidebar">
+    <a href="index.html" class="sidebar-profile">
+      <img src="images/individual_photo.jpg" alt="Portrait of Hendrick Lim" class="avatar">
+      <span class="sidebar-name">Hendrick Lim</span>
+    </a>
+
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span class="mono">menu</span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html"><span class="mono">01</span> Home</a></li>
+        <!-- "active" has moved to Projects on this page -->
+        <li><a href="projects.html" class="active" aria-current="page"><span class="mono">02</span> Projects</a></li>
+        <li><a href="experience.html"><span class="mono">03</span> Experience</a></li>
+        <li><a href="academics.html"><span class="mono">04</span> Academics</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn btn-primary sidebar-cta"
+       href="https://www.linkedin.com/in/hendrick-lim-440851132/"
+       target="_blank" rel="noopener">Connect on LinkedIn</a>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== PAGE HEADER ===== -->
+    <section class="page-header">
+      <p class="eyebrow mono">// projects</p>
+      <h1>Things I've built</h1>
+      <p class="lead">
+        Software I've designed and shipped, alone and in a team,
+        plus the hands-on leadership work that taught me just as much.
+      </p>
+    </section>
+
+    <!-- ===== CODING PROJECTS ===== -->
+    <section class="section" aria-labelledby="coding-heading">
+      <p class="eyebrow mono">// coding</p>
+      <h2 id="coding-heading">Software projects</h2>
+
+      <!-- <article> = a self-contained piece of content. One per project. -->
+
+      <!-- ---------- Project 1: LarperBoard ---------- -->
+      <article class="project reveal">
+        <div class="project-visual">
+          <!-- Screenshot from the team repo, saved into your images folder -->
+          <img src="images/larperboard_ui.png"
+               alt="LarperBoard's interface: a list of hackathon contacts on the left and a contact's details on the right">
+        </div>
+        <div class="project-body">
+          <p class="project-meta mono">team project · Sep – Nov 2026</p>
+          <h3>LarperBoard</h3>
+          <p>
+            A desktop app for keeping track of the people you meet at hackathons,
+            built and extended by a team on top of an existing codebase.
+          </p>
+          <!-- What YOU did — recruiters care most about your own contribution -->
+          <ul class="points">
+            <li>Implemented contact remarks and tag commands across parsing, data models, JSON storage and the interface.</li>
+            <li>Built a 50-change undo/redo history using deque-based data structures.</li>
+            <li>Added atomic saves to reduce the risk of data loss.</li>
+            <li>Applied input validation, regression testing and code review within a Git/GitHub team workflow.</li>
+          </ul>
+          <ul class="chips" aria-label="Technologies used">
+            <li>Java</li><li>JavaFX</li><li>Jackson</li><li>JUnit 5</li><li>Git/GitHub</li>
+          </ul>
+          <div class="project-links">
+            <a class="btn btn-primary" href="https://github.com/AY2627S1-CS2103T-W12-2/tp" target="_blank" rel="noopener">View repo</a>
+            <a class="btn btn-outline" href="https://ay2627s1-cs2103t-w12-2.github.io/tp/" target="_blank" rel="noopener">Project site</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ---------- Project 2: Bob ---------- -->
+      <article class="project reveal">
+        <div class="project-visual">
+          <!-- No screenshot yet, so we draw a code-editor window in HTML/CSS.
+               aria-hidden hides this decoration from screen readers.
+               Later, you can swap it for an <img> of Bob running. -->
+          <div class="code-window" aria-hidden="true">
+            <div class="bar"><span></span><span></span><span></span></div>
+<pre><span class="c">// Bob: a desktop task manager</span>
+<span class="k">const</span> bob = {
+  tasks: [<span class="s">"todo"</span>, <span class="s">"deadline"</span>, <span class="s">"event"</span>],
+  ui: <span class="s">"JavaFX"</span>,
+  storage: <span class="s">"local file"</span>,
+  tests: <span class="s">"JUnit 5"</span>,
+  build: <span class="s">"Gradle"</span>,
+};</pre>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="project-meta mono">individual project · Aug – Sep 2026</p>
+          <h3>Bob</h3>
+          <p>
+            A desktop task manager for to-dos, deadlines and events, with command parsing,
+            date validation, local file storage and a JavaFX interface.
+          </p>
+          <ul class="points">
+            <li>Organised the app into task models, command parsing, storage and UI components using object-oriented design and separation of concerns.</li>
+            <li>Used an ArrayList-backed task model and Java Streams to search tasks and filter them by date.</li>
+            <li>Tested behaviour with JUnit 5 and managed changes with Git and Gradle checks.</li>
+          </ul>
+          <ul class="chips" aria-label="Technologies used">
+            <li>Java</li><li>JavaFX</li><li>Gradle</li><li>JUnit 5</li><li>Git</li>
+          </ul>
+          <div class="project-links">
+            <a class="btn btn-primary" href="https://github.com/HoneycombHen/ip" target="_blank" rel="noopener">View repo</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== NON-CODING: RAG ===== -->
+    <section class="section reveal" aria-labelledby="rag-heading">
+      <p class="eyebrow mono">// beyond code</p>
+      <h2 id="rag-heading">NUS School of Computing RAG</h2>
+      <p class="project-meta mono">Vice Project Director &amp; Floats Department Senior · May – Aug 2026</p>
+      <p class="badge">🏆 2026 RAG &amp; Flag Gold Trophy</p>
+
+      <div class="about-text">
+        <p>
+          RAG &amp; Flag is NUS's annual charity event, where faculty and hall teams build
+          floats and stage performances. I helped lead Computing's team to the Gold Trophy.
+        </p>
+        <ul class="points">
+          <li>Led two groups of freshmen in designing and building floats, including the main construction frames, delegating build tasks and design decisions.</li>
+          <li>Developed and tested replacement mechanisms when designs failed or no longer met updated safety guidelines; delivered safety briefings and oversaw construction-site safety.</li>
+          <li>Reorganised inherited equipment into a shared materials space over three days, making items easier to find, use and return; sourced affordable materials to stay within budget.</li>
+          <li>Produced and presented a freshman outreach video for the School of Computing Freshman Camp, with ~80% sign-ups; was an Orientation Group Leader and interviewed applicants for the floats, dance and costumes departments.</li>
+        </ul>
+      </div>
+
+      <div class="gallery">
+        <figure>
+          <img src="images/rag_gold_team.jpg" loading="lazy"
+               alt="Hendrick and teammates in Computing RAG shirts holding up the Gold Trophy in front of the stage and floats">
+          <figcaption>Celebrating the 2026 RAG &amp; Flag Gold Trophy</figcaption>
+        </figure>
+        <figure>
+          <img src="images/rag_team.jpg" loading="lazy"
+               alt="Large group photo of the Computing RAG team in matching grey shirts in a hall">
+          <figcaption>The Computing RAG team</figcaption>
+        </figure>
+        <figure>
+          <img src="images/rag_performance_finale_pose.jpg" loading="lazy"
+               alt="Dancers in costume raising their arms on stage in front of a painted set, with a crowd in front">
+          <figcaption>Computing RAG's performance at RAG &amp; Flag 2026</figcaption>
+        </figure>
+        <figure>
+          <img src="images/rag_performance_snapshot.jpg" loading="lazy"
+               alt="Dancers performing on stage in front of large painted backdrops, watched by a crowd">
+          <figcaption>Computing RAG's performance at RAG &amp; Flag 2026</figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER (same as every page) ===== -->
+  <footer class="footer">
+    <p class="mono">// let's connect</p>
+    <a href="https://www.linkedin.com/in/hendrick-lim-440851132/" target="_blank" rel="noopener">LinkedIn</a>
+    <p class="small">&copy; <span id="year">2026</span> Lim Jun Kai, Hendrick</p>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
